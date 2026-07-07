@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1 HR Professional English Learning Platform</title>
+    <!-- Tailwind CSS for scannable layout configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS Variables matching the strict Design Brief parameters */
+        :root {
+            --primary-300: #F9C97A;
+            --primary-500: #F4A329;
+            --primary-700: #B45309;
+            --secondary-300: #7EDAD6;
+            --secondary-500: #2BB6B4;
+            --secondary-700: #0F766E;
+            --accent-300: #F49DB8;
+            --accent-500: #E8467B;
+            --accent-700: #A61E4D;
+            --bg: #FFF7F2;
+            --surface: #FFFFFF;
+            --surface-alt: #F5F7FA;
+            --border: #E6E9EF;
+            --text: #1F2937;
+            --text-2: #4B5563;
+            --text-muted: #6B7280;
+            --text-inverse: #FFFFFF;
+            --success: #2F9E44;
+            --warning: #F59F00;
+            --error: #D92D20;
+            --info: #2563EB;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Inter", "Nunito", system-ui, sans-serif;
+            font-size: 19px;
+        }
+
+        h1 { font-size: 46px; font-weight: 800; } 
+        h2 { font-size: 26px; font-weight: 600; }
+        h3 { font-size: 20px; font-weight: 600; }
+
+        .custom-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+            transition: all 180ms ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-700);
+            color: var(--text-inverse);
+            border-radius: 9999px;
+            transition: all 180ms ease;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            filter: brightness(95%);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-700);
+            border: 2px solid var(--primary-300);
+            border-radius: 9999px;
+            transition: all 180ms ease;
+            font-weight: 600;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(249, 201, 122, 0.24);
+        }
+
+        .tab-btn {
+            color: var(--text-muted);
+            border-bottom: 4px solid transparent;
+            transition: all 180ms ease;
+            font-size: 18px;
+        }
+        .tab-btn.active {
+            border-bottom-color: var(--secondary-500);
+            color: var(--secondary-700);
+            font-weight: 600;
+        }
+
+        /* Flashcard Mechanics */
+        .flashcard-perspective {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            inset: 0;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        select:focus, textarea:focus, input[type="text"]:focus {
+            outline: 2px solid var(--secondary-500);
+            border-color: var(--secondary-500);
+        }
+
+        .no-copy {
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- 4-IMAGE BANNER GRID (Using the uploaded office images cleanly as PNG) -->
+        <div class="flex flex-col rounded-2xl overflow-hidden shadow-sm bg-white border border-gray-200">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 p-2 bg-white">
+                <div class="h-32 md:h-48 overflow-hidden rounded-lg">
+                    <img src="office1.png" alt="Team workspace dynamic" class="w-full h-full object-cover">
+                </div>
+                <div class="h-32 md:h-48 overflow-hidden rounded-lg">
+                    <img src="office2.png" alt="Reviewing profile resume papers" class="w-full h-full object-cover">
+                </div>
+                <div class="h-32 md:h-48 overflow-hidden rounded-lg border border-gray-100">
+                    <img src="office3.png" alt="Corporate panel greeting interview" class="w-full h-full object-cover object-top">
+                </div>
+                <div class="h-32 md:h-48 overflow-hidden rounded-lg">
+                    <img src="office4.png" alt="Connected data corporate overview" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <!-- Information Panel -->
+            <div class="px-6 py-6 bg-gradient-to-r from-amber-50/60 to-orange-50/60 border-t border-gray-100">
+                <span class="bg-[#B45309] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3">B1 Level Assistance</span>
+                <h1 class="text-gray-900 tracking-tight mb-2 font-extrabold text-[44px]">HR English Workspace</h1>
+                <p class="text-[21px] text-gray-800 font-semibold leading-relaxed">Learn 30 essential HR terms, explore professional dialogue categories, and complete target language practice tasks.</p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION SYSTEM -->
+        <nav class="flex flex-wrap border-b border-gray-200 bg-white rounded-t-xl shadow-sm">
+            <button onclick="switchTab('scaffolding')" id="tab-scaffolding" class="tab-btn active px-6 py-4 font-semibold flex-grow md:flex-grow-0 text-center">Speech Matrix</button>
+            <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-6 py-4 font-semibold flex-grow md:flex-grow-0 text-center">Flashcards (30)</button>
+            <button onclick="switchTab('cuepractice')" id="tab-cuepractice" class="tab-btn px-6 py-4 font-semibold flex-grow md:flex-grow-0 text-center">Practice Section (Task 1)</button>
+            <button onclick="switchTab('context')" id="tab-context" class="tab-btn px-6 py-4 font-semibold flex-grow md:flex-grow-0 text-center">Sentence Suite (Task 2)</button>
+            <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn px-6 py-4 font-semibold flex-grow md:flex-grow-0 text-center">HR Problem Solving (20)</button>
+        </nav>
+
+        <!-- ================= CONTENT TAB 1: SPEECH ACCELERATOR ================= -->
+        <section id="content-scaffolding" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                
+                <div class="custom-card p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">B1 Conversation Time-Buyers & Fillers</h2>
+                    <p class="text-base text-gray-600 mb-4">Click any filler phrase below to put it directly into your speech canvas box. These help you buy time to think during professional interviews.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-2">Gaining Thinking Time (5 Phrases)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('Let me give you a simple picture of that situation...')" class="btn-secondary text-sm px-4 py-2">Let me give you a simple picture...</button>
+                                <button onclick="injectPhrase('If we look at this situation from a daily work point of view...')" class="btn-secondary text-sm px-4 py-2">From a daily work point of view...</button>
+                                <button onclick="injectPhrase('That is a very good question, let me organise my answer...')" class="btn-secondary text-sm px-4 py-2">Let me organise my answer...</button>
+                                <button onclick="injectPhrase('To be completely honest, we need to think about this carefully...')" class="btn-secondary text-sm px-4 py-2">To be completely honest...</button>
+                                <button onclick="injectPhrase('That is an important point, let me reflect on our recent project history...')" class="btn-secondary text-sm px-4 py-2">Let me reflect on our history...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 block mb-2">Explaining in a Simple Way (5 Phrases)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('What I mean by that is, from a regular rules point of view...')" class="btn-secondary text-sm px-4 py-2">From a regular rules point of view...</button>
+                                <button onclick="injectPhrase('Let me explain this point using our company rules...')" class="btn-secondary text-sm px-4 py-2">Using our company rules...</button>
+                                <button onclick="injectPhrase('What I want to say is that...')" class="btn-secondary text-sm px-4 py-2">What I want to say is...</button>
+                                <button onclick="injectPhrase('Simply speaking, we just want to make the process smoother...')" class="btn-secondary text-sm px-4 py-2">Simply speaking...</button>
+                                <button onclick="injectPhrase('To make it plain, this guideline applies to all internal departments...')" class="btn-secondary text-sm px-4 py-2">To make it plain...</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-card p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Simple Storytelling Framework Phrases</h2>
+                    <p class="text-base text-gray-600 mb-4">Use these phrases to build clear, easy stories about your past work challenges.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-2">The Situation / The Work Problem (5 Phrases)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('In my last job, my main task was to take care of...')" class="btn-secondary text-sm px-4 py-2">My main task was to take care of...</button>
+                                <button onclick="injectPhrase('We found a small problem with our team rules, specifically...')" class="btn-secondary text-sm px-4 py-2">We found a small problem with our rules...</button>
+                                <button onclick="injectPhrase('A few months ago, our team faced a sudden delay because...')" class="btn-secondary text-sm px-4 py-2">Our team faced a sudden delay...</button>
+                                <button onclick="injectPhrase('The main challenge was that communication between departments was...')" class="btn-secondary text-sm px-4 py-2">Communication challenge...</button>
+                                <button onclick="injectPhrase('At that time, we did not have a clear strategy for...')" class="btn-secondary text-sm px-4 py-2">No clear strategy for...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-pink-700 block mb-2">The Action You Took (5 Phrases)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('To fix this issue, I sat down and started writing a new rule for...')" class="btn-secondary text-sm px-4 py-2">I started writing a new rule for...</button>
+                                <button onclick="injectPhrase('I immediately checked all our worker files to fix the problem...')" class="btn-secondary text-sm px-4 py-2">I checked all our worker files...</button>
+                                <button onclick="injectPhrase('I decided to organise a short sync meeting with the manager to...')" class="btn-secondary text-sm px-4 py-2">Organise a short sync meeting...</button>
+                                <button onclick="injectPhrase('To solve this, I created a simple spreadsheet to track...')" class="btn-secondary text-sm px-4 py-2">Created a simple spreadsheet...</button>
+                                <button onclick="injectPhrase('I personally spoke with the team members to understand...')" class="btn-secondary text-sm px-4 py-2">Personally spoke with team...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 block mb-2">The Final Result (5 Phrases)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('Because of these changes, we made our work much faster and balanced...')" class="btn-secondary text-sm px-4 py-2">We made our work much faster...</button>
+                                <button onclick="injectPhrase('In the end, our team passed the company safety check with no problems.')" class="btn-secondary text-sm px-4 py-2">Passed with no problems.</button>
+                                <button onclick="injectPhrase('As a direct result, the team saved three hours of processing time every week.')" class="btn-secondary text-sm px-4 py-2">Saved three hours a week.</button>
+                                <button onclick="injectPhrase('Following this update, employee feedback became significantly more positive.')" class="btn-secondary text-sm px-4 py-2">Feedback became more positive.</button>
+                                <button onclick="injectPhrase('Eventually, the error rate dropped close to zero per cent.')" class="btn-secondary text-sm px-4 py-2">Error rate dropped to zero.</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Speech Workspace Sidebar Area -->
+            <div class="lg:col-span-1">
+                <div class="custom-card p-5 bg-amber-50/40 border-amber-200 sticky top-6 space-y-4">
+                    <div>
+                        <h2 class="text-base font-bold text-amber-950">Your Speech Canvas</h2>
+                        <p class="text-xs text-gray-500">Combine phrases above to practise answering out loud.</p>
+                    </div>
+                    <textarea id="composer-area" class="w-full h-80 p-3 rounded-xl border border-gray-200 text-base bg-white focus:outline-none shadow-inner" placeholder="Click phrases on the left or type your own practice lines here..."></textarea>
+                    <div class="flex gap-2">
+                        <button onclick="clearComposer()" class="text-xs font-semibold px-3 py-2 text-gray-500 hover:text-gray-900 transition">Reset</button>
+                        <button onclick="copyComposerText()" class="btn-primary text-xs px-4 py-2 flex-grow">Copy Compiled Text</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 2: FLASHCARDS (30 Items) ================= -->
+        <section id="content-flashcards" class="hidden max-w-2xl mx-auto text-center space-y-6">
+            <h2 class="text-2xl font-bold text-gray-900">B1 Vocabulary Flashcards</h2>
+            <p class="text-base text-gray-600">Review 30 basic HR terms. Click a card to see its meaning.</p>
+            
+            <div class="w-full h-72 flashcard-perspective cursor-pointer no-copy" onclick="toggleCardFlip()">
+                <div id="flashcard-inner-box" class="flashcard-inner w-full h-full relative rounded-2xl shadow-md border border-gray-200 bg-white">
+                    
+                    <!-- Front Cover -->
+                    <div class="flashcard-front flex flex-col items-center justify-center p-6 bg-white rounded-2xl">
+                        <span class="text-xs font-bold text-amber-600 tracking-wider uppercase mb-2">Hungarian Term</span>
+                        <h3 id="card-hu-text" class="text-2xl font-bold text-gray-800"></h3>
+                        <p class="text-sm text-gray-400 mt-12">Click card to reveal English version</p>
+                    </div>
+
+                    <!-- Back Cover -->
+                    <div class="flashcard-back flex flex-col items-center justify-center p-6 bg-teal-50/60 rounded-2xl border-2 border-teal-500">
+                        <span class="text-xs font-bold text-teal-800 tracking-wider uppercase mb-2">B1 English Term</span>
+                        <h3 id="card-en-text" class="text-2xl font-bold text-teal-950"></h3>
+                        <p id="card-hint-text" class="text-base text-teal-800 mt-4 italic max-w-sm text-center"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center px-4">
+                <button onclick="shiftCard(-1)" class="btn-secondary text-sm px-5 py-2">Back</button>
+                <span id="card-index-counter" class="text-base font-bold text-gray-500"></span>
+                <button onclick="shiftCard(1)" class="btn-primary text-sm px-5 py-2">Next</button>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 3: PRACTICE SECTION (Task 1: Cued Typing) ================= -->
+        <section id="content-cuepractice" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="custom-card p-6 bg-white space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Practice Section (Task 1: Cued Typing)</h2>
+                    <p class="text-base text-gray-600">Review all 30 expressions. Read each sentence, use the cues if required, and check your input instantly after each line.</p>
+                </div>
+
+                <div id="task1-workspace-container" class="space-y-6 max-h-[600px] overflow-y-auto pr-2">
+                    <!-- Injected dynamically via script logic -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 4: SENTENCE SUITE (Task 2: Context Selection) ================= -->
+        <section id="content-context" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="custom-card p-6 bg-white">
+                <h2 class="text-2xl font-bold text-gray-900 mb-1">Sentence Suite (Task 2: Context Selection)</h2>
+                <p class="text-base text-gray-600 mb-6">Select the best HR term from the dropdown selection list. You can check, reveal, or cue each statement independently.</p>
+
+                <div id="context-suite-placeholder" class="space-y-6 max-h-[600px] overflow-y-auto pr-2">
+                    <!-- Injected dynamically via script logic -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 5: HR PROBLEM SOLVING ================= -->
+        <section id="content-simulator" class="hidden max-w-4xl mx-auto space-y-4">
+            <div class="p-2">
+                <h2 class="text-2xl font-bold text-gray-900">HR Problem Solving Panel</h2>
+                <p class="text-base text-gray-600">20 Common workplace situations. Read the question and click the button to see a clear, simple B1 model answer.</p>
+            </div>
+            <div id="simulator-questions-placeholder" class="space-y-4">
+                <!-- 20 Core Problem elements systematically built here -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Global Floating State Alerts -->
+    <div id="global-toast" class="fixed top-6 right-6 p-4 rounded-xl shadow-lg text-white font-semibold transform translate-x-[500px] transition-transform duration-300 z-50 text-sm"></div>
+
+    <!-- ================= IMPLEMENTATION JAVASCRIPT SYSTEM ENGINE ================= -->
+    <script>
+        // Full Complete 30-Word Master Data Track (Strictly matching B1 specifications and British English criteria)
+        const HR_MASTER_REGISTRY = [
+            { id: 1, hu: "belső szabályzatok megírása", en: "drafting internal policies", sentence: "Our manager is currently drafting internal policies to make the office cleaner.", hint: "Writing down clean formal guidelines for everyone in the corporate workforce." },
+            { id: 2, hu: "szabályzatok frissítése", en: "updating operational guidelines", sentence: "We need to start updating operational guidelines because our work tools changed.", hint: "Changing old files to match modern daily routines." },
+            { id: 3, hu: "munkaszerződések kezelése", en: "managing employment contracts", sentence: "Managing employment contracts takes a lot of time on my team.", hint: "Taking care of the official sign papers for new workers." },
+            { id: 4, hu: "munkaköri leírások finomítása", en: "refining job descriptions", sentence: "We are refining job descriptions so everybody knows their tasks.", hint: "Making task lists clearer for the office staff." },
+            { id: 5, hu: "beléptetési protokollok standardizálása", en: "standardizing onboarding protocols", sentence: "Standardizing onboarding protocols helps new people learn faster.", hint: "Making a simple welcome template for all new team members." },
+            { id: 6, hu: "kiléptetési folyamatok végrehajtása", en: "executing offboarding frameworks", sentence: "Executing offboarding frameworks carefully protects company files.", hint: "Helping people check out safely when they leave the job." },
+            { id: 7, hu: "jogosultságok kezelésének ellenőrzése", en: "access management control", sentence: "We use strict access management control for our digital folders.", hint: "Checking who has the passwords to open office files." },
+            { id: 8, hu: "egészségügyi alkalmassági vizsgálatok koordinálása", en: "coordinating occupational health checks", sentence: "Our assistant is coordinating occupational health checks for the factory.", hint: "Organising doctor checks to see if workers are safe and healthy." },
+            { id: 9, hu: "munkaügyi megfelelőségi sztenderdek érvényesítése", en: "enforcing labour compliance standards", sentence: "The law requires enforcing labour compliance standards across all shops.", hint: "Making sure the office follows all official city laws." },
+            { id: 10, hu: "tűzvédelmi előírások összehangolása", en: "fire safety regulation alignment", sentence: "We did a fire safety regulation alignment test yesterday morning.", hint: "Checking if fire exits are open and alarms work fine." },
+            { id: 11, hu: "önéletrajzok nagy volumenű előszűrése", en: "high-volume CV screening", sentence: "High-volume CV screening is hard work during the summer expansion.", hint: "Reading lots of job applications to find the best people." },
+            { id: 12, hu: "többszintű interjúk szervezése", en: "multi-stage interview coordination", sentence: "Multi-stage interview coordination needs a good online calendar.", hint: "Organising first, second, and final chats with a job seeker." },
+            { id: 13, hu: "jelöltekkel való elköteleződési stratégiák", en: "candidate engagement strategies", sentence: "We use candidate engagement strategies so top applicants do not go away.", hint: "Staying in friendly touch with job seekers during the process." },
+            { id: 14, hu: "munkafolyamat-optimalizálási mátrixok", en: "workflow optimisation matrices", sentence: "These new workflow optimisation matrices cut our daily work time.", hint: "Charts that find the fastest way to get projects finished." },
+            { id: 15, hu: "átszervezési támogatás megkönnyítése", en: "facilitating restructuring support", sentence: "Facilitating restructuring support helps workers get new managers easily.", hint: "Helping staff adapt when team structures change." },
+            { id: 16, hu: "bérszámfejtés-előkészítési csatornák", en: "payroll preparation pipelines", sentence: "We check our payroll preparation pipelines to pay salaries correctly.", hint: "Gathering work hours data before sending it to accounting." },
+            { id: 17, hu: "cafeteria-rendszer felülvizsgálata", en: "fringe benefits auditing", sentence: "We started a fringe benefits auditing plan to save tax money.", hint: "Checking extra worker rewards like lunch cards or gym passes." },
+            { id: 18, hu: "bónuszrendszerek tervezése", en: "designing bonus schemes", sentence: "Designing bonus schemes can make our sales team work much harder.", hint: "Creating reward rules for workers who meet their targets." },
+            { id: 19, hu: "teljesítményértékelések kalibrálása", en: "calibrating performance evaluations", sentence: "Calibrating performance evaluations makes score points fair for everyone.", hint: "Making sure different managers grade their workers the same way." },
+            { id: 20, hu: "vezetői felkészítés/coaching nyújtása", en: "delivering managerial coaching", sentence: "Delivering managerial coaching is essential for new team leaders.", hint: "Teaching team leaders how to speak politely with their workers." },
+            { id: 21, hu: "előléptetési javaslatok megfogalmazása", en: "formulating promotion recommendations", sentence: "I spent hours formulating promotion recommendations for my group.", hint: "Writing official proposals to give a worker a better job level." },
+            { id: 22, hu: "vállalati oktatásszervezés", en: "corporate training coordination", sentence: "She takes care of corporate training coordination for Excel classes.", hint: "Organising learning courses for the office staff." },
+            { id: 23, hu: "átfogó igényfelmérések levezetése", en: "conducting comprehensive needs assessments", sentence: "Conducting comprehensive needs assessments saves money on useless courses.", hint: "Checking what skills are missing before buying training tools." },
+            { id: 24, hu: "biztonságos szerződésarchiválás", en: "secure contract archiving", sentence: "Secure contract archiving stops private data from leaking out.", hint: "Locking signed paper agreements safely in a strong cabinet." },
+            { id: 25, hu: "könyvtár-restrukturálási paradigmák", en: "directory restructuring paradigms", sentence: "We applied new directory restructuring paradigms to our shared drive.", hint: "Organising your computer folders so files are easy to search." },
+            { id: 26, hu: "részlegeken átívelő rendezvényszervezés", en: "cross-functional event coordination", sentence: "Cross-functional event coordination helps different departments know each other.", hint: "Planning big company parties for all separate teams." },
+            { id: 27, hu: "kétnyelvű utazásszervezés", en: "bilingual travel management", sentence: "Bilingual travel management is required when flight systems are in English.", hint: "Booking international flights and hotels in two languages cleanly." },
+            { id: 28, hu: "recepció működtetésének felügyelete", en: "front desk operations oversight", sentence: "Front desk operations oversight keeps our lobby welcoming and clean.", hint: "Checking that the lobby entrance stays safe and friendly." },
+            { id: 29, hu: "céges márka/megjelenés emelése", en: "elevating corporate branding", sentence: "Elevating corporate branding helps us attract great young university graduates.", hint: "Making the company look attractive and professional on social media." },
+            { id: 30, hu: "részvétel ISO-minősítési auditokon", en: "participating in ISO certification audits", sentence: "Participating in ISO certification audits requires excellent documentation logs.", hint: "Answering questions for official verification quality checks." }
+        ];
+
+        // 20 Complete Situational Questions & Simplified B1 Model Answers
+        const SIMULATOR_DATA = [
+            { q: "Our office guidelines are too old. How can we make them better?", a: "ANSWER: I suggest starting the task of updating operational guidelines immediately. We must sit down together, check the old rules, and fix them. This will make our daily office work much cleaner and faster for the team." },
+            { q: "A new worker joined our department. What should we do first?", a: "ANSWER: We should focus on standardizing onboarding protocols. This means we must prepare a simple welcome folder, give them their computer access keys, and introduce them to the group so they can learn our workflow easily." },
+            { q: "We are getting too many applications for our open job. How can we select the right person?", a: "ANSWER: You need to start high-volume CV screening. Use a simple text search filter to find the best profiles. After that, begin your multi-stage interview coordination to select the most qualified worker." },
+            { q: "A worker wants a higher job level. How do we make this official?", a: "ANSWER: You must start formulating promotion recommendations. Write down a clear summary of their good results and show it to the director. If the data metrics are clear, they will approve the career move." },
+            { q: "Our team structure is changing completely next month. How can we minimise stress?", a: "ANSWER: We can reduce office panic by facilitating restructuring support. We should talk to the staff openly and update all rules before the big change happens." },
+            { q: "How do we make sure our managers treat their staff fairly and politely?", a: "ANSWER: I believe in delivering managerial coaching to all group leads. We can teach them how to give constructive feedback loops so workers stay motivated and happy." },
+            { q: "We need to check if our office follows the national work laws. What should we do?", a: "ANSWER: We must prioritise enforcing labour compliance standards. Let's look closely at all our employment contracts to make sure we don't face any audit check penalties." },
+            { q: "Our shared online drive is a total mess! No one can find files. How can we clean it?", a: "ANSWER: We should apply clear directory restructuring paradigms. Let's create specific folders for each department and clean old file names so everything is easy to search." },
+            { q: "We want to give extra non-money rewards to our workers. What options do we have?", a: "ANSWER: You should look at your choices during a fringe benefits auditing plan. We can check if giving free lunch cards or gym passes improves team motivation without wasting budget." },
+            { q: "Our factory needs to make sure everyone is physically safe and healthy at work. How can we do this?", a: "ANSWER: Our team is coordinating occupational health checks this week. Doctors will check the workers to make sure they are safe to do their daily tasks." },
+            { q: "How can we find out what skills our workers are missing before we spend our training budget?", a: "ANSWER: I recommend conducting comprehensive needs assessments first. We can ask workers about their difficulties, then start corporate training coordination for those specific gaps." },
+            { q: "We are starting a new project but no one is sure who is responsible for what. How can we fix it?", a: "ANSWER: We need to solve this by refining job descriptions. Let's make a clean task list for every employee so there are no confusion parameters between roles." },
+            { q: "What should we do with all the signed employment contracts so they don't get lost?", a: "ANSWER: We must prioritise secure contract archiving. Lock all signed agreements in a safe place or a protected computer directory so private data stays hidden." },
+            { q: "We are planning a large celebration for three separate company teams. How should we organise it?", a: "ANSWER: This requires careful cross-functional event coordination. We need to create a shared calendar so different teams can collaborate on food and music cleanly." },
+            { q: "The local fire safety checker is visiting our building next Tuesday. What should we prepare?", a: "ANSWER: We must do an immediate fire safety regulation alignment check. Let's make sure all emergency exits are clear and that our alarms are working perfectly." },
+            { q: "An employee has decided to leave the company. What is our protocol?", a: "ANSWER: We must protect company data by executing offboarding frameworks. We should do an exit interview, take back their laptop, and update our access management control parameters immediately." },
+            { q: "We want to reward our best workers with extra cash at the end of the year. How can we organise this?", a: "ANSWER: Our focus should turn to designing bonus schemes. We must connect the cash rewards to clear work targets so our team has a clear motivation line." },
+            { q: "Our international executives are visiting our local office next week. They speak separate languages.", a: "ANSWER: We will take care of this using our bilingual travel management rules. We will book their hotels in their language and manage their schedule with zero translation errors." },
+            { q: "We want to attract better applicants to our company on social media. How can we improve our image?", a: "ANSWER: We need to work on elevating corporate branding. Let's post nice photos of our modern workplace and highlight our friendly office atmosphere to job seekers." },
+            { q: "Our entrance lobby is getting chaotic in the morning. Clients are waiting too long. How can we optimise it?", a: "ANSWER: This requires better front desk operations oversight. We should put an extra assistant at the reception desk to make the check-in process faster and smoother." }
+        ];
+
+        let activeCardIndex = 0;
+        let isCardFlipped = false;
+        let contextTasks = [];
+
+        // App States Init
+        document.addEventListener("DOMContentLoaded", () => {
+            generateContextSuiteData();
+            renderActiveCard();
+            renderTask1Workspace();
+            renderContextSuite();
+            renderSimulatorQuestions();
+        });
+
+        // Tab Controller
+        function switchTab(tabId) {
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            const matchedTab = document.getElementById(`tab-${tabId}`);
+            if (matchedTab) matchedTab.classList.add('active');
+
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+        }
+
+        // Speech Accelerator Workspace Actions
+        function injectPhrase(phrase) {
+            const area = document.getElementById("composer-area");
+            area.value += (area.value ? " " : "") + phrase;
+            showToast("Phrase appended directly into your practice lines canvas.", "success");
+        }
+        function clearComposer() {
+            document.getElementById("composer-area").value = "";
+        }
+        function copyComposerText() {
+            const el = document.getElementById("composer-area");
+            if (!el.value) {
+                showToast("Your practice canvas lines are empty.", "error");
+                return;
+            }
+            navigator.clipboard.writeText(el.value);
+            showToast("Canvas text copied to clipboard successfully!", "success");
+        }
+
+        // Flashcard Interactions
+        function renderActiveCard() {
+            const data = HR_MASTER_REGISTRY[activeCardIndex];
+            document.getElementById("card-hu-text").textContent = data.hu;
+            document.getElementById("card-en-text").textContent = data.en;
+            document.getElementById("card-hint-text").textContent = data.hint;
+            document.getElementById("card-index-counter").textContent = `${activeCardIndex + 1} / ${HR_MASTER_REGISTRY.length}`;
+            
+            isCardFlipped = false;
+            document.getElementById("flashcard-inner-box").classList.remove('flipped');
+        }
+        function toggleCardFlip() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById("flashcard-inner-box").classList.toggle('flipped', isCardFlipped);
+        }
+        function shiftCard(step) {
+            activeCardIndex += step;
+            if (activeCardIndex < 0) activeCardIndex = HR_MASTER_REGISTRY.length - 1;
+            if (activeCardIndex >= HR_MASTER_REGISTRY.length) activeCardIndex = 0;
+            renderActiveCard();
+        }
+
+        // ================= TASK 1: WORKSPACE INTERACTIVES =================
+        function renderTask1Workspace() {
+            const container = document.getElementById("task1-workspace-container");
+            container.innerHTML = "";
+
+            HR_MASTER_REGISTRY.forEach((item, index) => {
+                const puzzleBlank = item.sentence.replace(item.en, " [ ___________________ ] ");
+                const row = document.createElement("div");
+                row.className = "p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-3";
+                row.innerHTML = `
+                    <div class="text-base font-semibold text-gray-800">
+                        <span class="text-amber-800 text-xs font-bold uppercase tracking-wider block mb-1">Exercise ${index + 1} &middot; Translation Cue: "${item.hu}"</span>
+                        <p class="text-gray-900 font-mono text-lg">${puzzleBlank}</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 items-center">
+                        <input type="text" id="t1-input-${index}" class="w-full px-3 py-2 text-base border border-gray-300 rounded-xl focus:outline-none" placeholder="Type corresponding English phrase...">
+                        <div class="flex gap-1 w-full sm:w-auto justify-end">
+                            <button onclick="checkT1Item(${index})" class="bg-teal-600 text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-teal-700">Check</button>
+                            <button onclick="revealT1Item(${index})" class="bg-amber-600 text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-amber-700">Reveal</button>
+                            <button onclick="cueT1Item(${index})" class="bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-full font-bold hover:bg-gray-300">Cue</button>
+                        </div>
+                    </div>
+                    <div id="t1-status-box-${index}" class="hidden p-2 rounded-lg text-sm font-medium border"></div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function checkT1Item(idx) {
+            const val = document.getElementById(`t1-input-${idx}`).value.trim().toLowerCase();
+            const correct = HR_MASTER_REGISTRY[idx].en.toLowerCase();
+            const box = document.getElementById(`t1-status-box-${idx}`);
+            box.classList.remove("hidden");
+            if (val === correct) {
+                box.className = "p-2 rounded-lg text-sm font-medium border bg-emerald-50 text-emerald-800 border-emerald-200";
+                box.textContent = "✓ Excellent! Correct spelling matching completed.";
+            } else {
+                box.className = "p-2 rounded-lg text-sm font-medium border bg-rose-50 text-rose-800 border-rose-200";
+                box.textContent = "✗ Incorrect expression phrase formulation. Review your spelling or click Cue/Reveal.";
+            }
+        }
+
+        function revealT1Item(idx) {
+            const box = document.getElementById(`t1-status-box-${idx}`);
+            box.classList.remove("hidden");
+            box.className = "p-2 rounded-lg text-sm font-bold border bg-amber-50 text-amber-900 border-amber-200";
+            box.textContent = `Correct phrasing mapping track: "${HR_MASTER_REGISTRY[idx].en}"`;
+        }
+
+        function cueT1Item(idx) {
+            const box = document.getElementById(`t1-status-box-${idx}`);
+            box.classList.remove("hidden");
+            box.className = "p-2 rounded-lg text-sm italic border bg-blue-50 text-blue-900 border-blue-200";
+            box.textContent = `Definition Cue: ${HR_MASTER_REGISTRY[idx].hint}`;
+        }
+
+        // ================= TASK 2: SENTENCE SUITE SETUP =================
+        function generateContextSuiteData() {
+            contextTasks = HR_MASTER_REGISTRY.map((item, idx) => {
+                const targetSentence = item.sentence.replace(item.en, "______");
+                let d1 = HR_MASTER_REGISTRY[(idx + 4) % HR_MASTER_REGISTRY.length].en;
+                let d2 = HR_MASTER_REGISTRY[(idx + 12) % HR_MASTER_REGISTRY.length].en;
+                let mixList = [item.en, d1, d2].sort(() => Math.random() - 0.5);
+                return { sentence: targetSentence, correctAnswer: item.en, choices: mixList, hint: item.hint };
+            });
+        }
+
+        function renderContextSuite() {
+            const parent = document.getElementById("context-suite-placeholder");
+            parent.innerHTML = "";
+
+            contextTasks.forEach((task, index) => {
+                const element = document.createElement("div");
+                element.className = "p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-3";
+                let dropdownOptions = task.choices.map(c => `<option value="${c}">${c}</option>`).join("");
+                
+                element.innerHTML = `
+                    <p class="text-base font-semibold text-gray-800">${index + 1}. ${task.sentence}</p>
+                    <div class="flex flex-col sm:flex-row gap-2 items-center">
+                        <select id="select-suite-item-${index}" class="w-full p-2 text-base bg-white rounded-lg border border-gray-300">
+                            <option value="">-- Select corporate phrasing entry option --</option>
+                            ${dropdownOptions}
+                        </select>
+                        <div class="flex gap-1 w-full sm:w-auto justify-end">
+                            <button onclick="checkT2Item(${index})" class="bg-teal-600 text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-teal-700">Check</button>
+                            <button onclick="revealT2Item(${index})" class="bg-amber-600 text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-amber-700">Reveal</button>
+                            <button onclick="cueT2Item(${index})" class="bg-gray-200 text-gray-700 text-xs px-4 py-2 rounded-full font-bold hover:bg-gray-300">Cue</button>
+                        </div>
+                    </div>
+                    <div id="t2-status-box-${index}" class="hidden p-2 rounded-lg text-sm font-medium border"></div>
+                `;
+                parent.appendChild(element);
+            });
+        }
+
+        function checkT2Item(idx) {
+            const val = document.getElementById(`select-suite-item-${idx}`).value;
+            const correct = contextTasks[idx].correctAnswer;
+            const box = document.getElementById(`t2-status-box-${idx}`);
+            box.classList.remove("hidden");
+            if (val === correct) {
+                box.className = "p-2 rounded-lg text-sm font-medium border bg-emerald-50 text-emerald-800 border-emerald-200";
+                box.textContent = "✓ Selection validated successfully.";
+            } else {
+                box.className = "p-2 rounded-lg text-sm font-medium border bg-rose-50 text-rose-800 border-rose-200";
+                box.textContent = "✗ Selection error. Flagged entry mismatch.";
+            }
+        }
+
+        // ================= HR PROBLEM SOLVING PANEL =================
+        function revealT2Item(idx) {
+            const box = document.getElementById(`t2-status-box-${idx}`);
+            box.classList.remove("hidden");
+            box.className = "p-2 rounded-lg text-sm font-bold border bg-amber-50 text-amber-900 border-amber-200";
+            box.textContent = `Target standard: "${contextTasks[idx].correctAnswer}"`;
+        }
+
+        function cueT2Item(idx) {
+            const box = document.getElementById(`t2-status-box-${idx}`);
+            box.classList.remove("hidden");
+            box.className = "p-2 rounded-lg text-sm italic border bg-blue-50 text-blue-900 border-blue-200";
+            box.textContent = `Operational Cue Context: ${contextTasks[idx].hint}`;
+        }
+
+        function renderSimulatorQuestions() {
+            const node = document.getElementById("simulator-questions-placeholder");
+            node.innerHTML = "";
+            SIMULATOR_DATA.forEach((item, index) => {
+                const card = document.createElement("div");
+                card.className = "custom-card p-5 space-y-3 bg-white";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <h3 class="font-bold text-gray-900 text-base">Situation Q${index + 1}: ${item.q}</h3>
+                        <button onclick="toggleProblemAnswer(${index})" id="prob-btn-${index}" class="btn-secondary text-xs px-4 py-1.5 flex-shrink-0">See Answer</button>
+                    </div>
+                    <div id="prob-ans-${index}" class="hidden p-4 rounded-xl bg-gray-50 border border-gray-100 text-base text-gray-700 leading-relaxed font-mono whitespace-pre-line shadow-inner">
+                        ${item.a}
+                    </div>
+                `;
+                node.appendChild(card);
+            });
+        }
+
+        function toggleProblemAnswer(idx) {
+            const ans = document.getElementById(`prob-ans-${idx}`);
+            const btn = document.getElementById(`prob-btn-${idx}`);
+            const collapsedState = ans.classList.contains("hidden");
+            ans.classList.toggle("hidden", !collapsedState);
+            btn.textContent = collapsedState ? "Hide Answer" : "See Answer";
+        }
+
+        // System feedback toast alerts
+        function showToast(text, styleVariant) {
+            const container = document.getElementById("global-toast");
+            container.textContent = text;
+            container.className = `fixed top-6 right-6 p-4 rounded-xl shadow-lg text-white font-semibold transform transition-transform duration-300 z-50 text-sm ${styleVariant === 'success' ? 'bg-emerald-600' : 'bg-rose-600'}`;
+            container.classList.remove('translate-x-[500px]');
+            setTimeout(() => { container.classList.add('translate-x-[500px]'); }, 3000);
+        }
+    </script>
+</body>
+</html>
